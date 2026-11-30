@@ -140,10 +140,65 @@ public:
     }
 };
 
+class TransportSystem {
+  private:
+    vector<Route> routes;
+    vector<Schedule> schedules;
+    vector<Passenger> passengers;
+    int ticketCounter = 1;
+
+    bool routeExists(int id) {
+        for (int i = 0; i < (int)routes.size(); i++) {
+            if (routes[i].getId() == id) return true;
+        }
+        return false;
+    }
+
+    Schedule* findSchedule(int id) {
+        for (int i = 0; i < (int)schedules.size(); i++) {
+            if (schedules[i].getScheduleId() == id) return &schedules[i];
+        }
+        return nullptr;
+    }
+
+public:
+    void addRoute(int id, string src, string dest, double fare) {
+        if (routeExists(id)) {
+            cout << "Route ID already exists!\n";
+            return;
+        }
+        routes.push_back(Route(id, src, dest, fare));
+        cout << "Route added.\n";
+    }
+
+    void showRoutes() {
+        if (routes.empty()) {
+            cout << "No routes found.\n";
+            return;
+        }
+        for (int i = 0; i < (int)routes.size(); i++) {
+            routes[i].display();
+        }
+    }
+
+    void addSchedule(int sId, int rId, string bus, string time, int seats) {
+        if (!routeExists(rId)) {
+            cout << "Route ID does not exist!\n";
+            return;
+        }
+        if (findSchedule(sId) != nullptr) {
+            cout << "Schedule ID already exists!\n";
+            return;
+        }
+        schedules.push_back(Schedule(sId, rId, bus, time, seats));
+        cout << "Schedule added.\n";
+    }
+ };
 
 
 int main(){ 
     int choice;
+    TransportSystem system;
       cout<<"=========================================="<<endl;
       cout<<"TRANSPORT MANAGEMENT SYSTEM"<<endl;
       cout<<"=========================================="<<endl;
