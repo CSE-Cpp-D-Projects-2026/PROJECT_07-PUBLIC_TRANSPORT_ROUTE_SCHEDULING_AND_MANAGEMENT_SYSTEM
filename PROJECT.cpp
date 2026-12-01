@@ -193,6 +193,179 @@ public:
         schedules.push_back(Schedule(sId, rId, bus, time, seats));
         cout << "Schedule added.\n";
     }
+
+    void showSchedules() {
+        if (schedules.empty()) {
+            cout << "No schedules found.\n";
+            return;
+        }
+        for (int i = 0; i < (int)schedules.size(); i++) {
+            schedules[i].display();
+        }
+    }
+
+    void bookTicket(int sId, string name) {
+        Schedule* sch = findSchedule(sId);
+        if (sch == nullptr) {
+            cout << "Schedule not found!\n";
+            return;
+        }
+        if (!sch->bookSeat()) {
+            cout << "Bus is full! No seats available.\n";
+            return;
+        }
+
+        int totalBooked = 0;
+        for (int i = 0; i < (int)passengers.size(); i++) {
+            if (passengers[i].getScheduleId() == sId) totalBooked++;
+        }
+        int seatNo = totalBooked + 1;
+
+        Passenger p(ticketCounter++, sId, name, seatNo);
+        passengers.push_back(p);
+        cout << "Ticket booked! Your Ticket ID is " << p.getTicketId()
+             << " and Seat Number is " << seatNo << ".\n";
+    }
+
+    void cancelTicket(int tId) {
+        for (int i = 0; i < (int)passengers.size(); i++) {
+            if (passengers[i].getTicketId() == tId) {
+                Schedule* sch = findSchedule(passengers[i].getScheduleId());
+                if (sch != nullptr) {
+                    sch->cancelSeat();
+                }
+                passengers.erase(passengers.begin() + i);
+                cout << "Ticket #" << tId << " cancelled.\n";
+                return;
+            }
+        }
+        cout << "Ticket not found!\n";
+    }
+
+    void showPassengers() {
+        if (passengers.empty()) {
+            cout << "No passengers booked.\n";
+            return;
+        }
+        for (int i = 0; i < (int)passengers.size(); i++) {
+            passengers[i].display();
+        }
+    }
+
+    void saveData() {
+        ofstream routeFile("routes.txt");
+        if (routeFile.is_open()) {
+            routeFile << routes.size() << endl;
+            for (int i = 0; i < (int)routes.size(); i++) {
+                routeFile << routes[i].getId() << endl;
+                routeFile << routes[i].getSource() << endl;
+                routeFile << routes[i].getDestination() << endl;
+                routeFile << routes[i].getFare() << endl;
+            }
+            routeFile.close();
+        } else {
+            cout << "Could not open routes.txt for writing.\n";
+        }
+
+        ofstream scheduleFile("schedules.txt");
+        if (scheduleFile.is_open()) {
+            scheduleFile << schedules.size() << endl;
+            for (int i = 0; i < (int)schedules.size(); i++) {
+                scheduleFile << schedules[i].getScheduleId() << endl;
+                scheduleFile << schedules[i].getRouteId() << endl;
+                scheduleFile << schedules[i].getBusNumber() << endl;
+                scheduleFile << schedules[i].getDepartureTime() << endl;
+                scheduleFile << schedules[i].getTotalSeats() << endl;
+                scheduleFile << schedules[i].getBookedSeats() << endl;
+            }
+            scheduleFile.close();
+        } else {
+            cout << "Could not open schedules.txt for writing.\n";
+        }
+
+        ofstream passengerFile("passengers.txt");
+        if (passengerFile.is_open()) {
+            passengerFile << ticketCounter << " " << passengers.size() << endl;
+            for (int i = 0; i < (int)passengers.size(); i++) {
+                passengerFile << passengers[i].getTicketId() << endl;
+                passengerFile << passengers[i].getScheduleId() << endl;
+                passengerFile << passengers[i].getName() << endl;
+                passengerFile << passengers[i].getSeatNumber() << endl;
+            }
+            passengerFile.close();
+        } else {
+            cout << "Could not open passengers.txt for writing.\n";
+        }
+
+        cout << "Data saved to routes.txt, schedules.txt, and passengers.txt.\n";
+    }
+
+    void loadData() {
+        ifstream routeFile("routes.txt");
+        if (!routeFile.is_open()) {
+            cout << "routes.txt not found. Starting fresh.\n";
+           addRoute(1, "CityCenter", "Airport", 50.0);
+        } else {
+            int count = 0;
+            routeFile >> count;
+            routeFile.ignore();
+            for (int i = 0; i < count; i++) {
+                int id;
+                string src, dest;
+                double fare;
+                if (!(routeFile >> id)) break;
+                routeFile.ignore();
+                getline(routeFile, src);
+                getline(routeFile, dest);
+                routeFile >> fare;
+                routeFile.ignore();
+                routes.push_back(Route(id, src, dest, fare));
+            }
+            routeFile.close();
+        }
+
+        ifstream scheduleFile("schedules.txt");
+        if (!scheduleFile.is_open()) {
+            cout << "schedules.txt not found. Starting fresh.\n";
+            addSchedule(101, 1, "BUS-12", "09:00AM", 30);
+        } else {
+            int count = 0;
+            scheduleFile >> count;
+            scheduleFile.ignore();
+            for (int i = 0; i < count; i++) {
+                int sId, rId, seats, booked;
+                string bus, time;
+                if (!(scheduleFile >> sId >> rId)) break;
+                scheduleFile.ignore();
+                getline(scheduleFile, bus);
+                getline(scheduleFile, time);
+                scheduleFile >> seats >> booked;
+                scheduleFile.ignore();
+                schedules.push_back(Schedule(sId, rId, bus, time, seats, booked));
+            }
+            scheduleFile.close();
+        }
+
+        ifstream passengerFile("passengers.txt");
+        if (!passengerFile.is_open()) {
+            cout << "passengers.txt not found. Starting fresh.\n";
+        } else {
+            int count = 0;
+            passengerFile >> ticketCounter >> count;
+            passengerFile.ignore();
+            for (int i = 0; i < count; i++) {
+                int tId, sId, seat;
+                string name;
+                if (!(passengerFile >> tId >> sId)) break;
+                passengerFile.ignore();
+                getline(passengerFile, name);
+                passengerFile >> seat;
+                passengerFile.ignore();
+                passengers.push_back(Passenger(tId, sId, name, seat));
+            }
+            passengerFile.close();
+        }
+    }
  };
 
 
@@ -234,7 +407,7 @@ int main(){
         break;
         case 2:{
              cout<<"Show Routes Routes"<<endl;
-              system.showroutes();    
+              system.showRoutes();    
                    
             }
             break;
