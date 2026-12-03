@@ -2,6 +2,8 @@
 #include <fstream>
 #include <vector>
 #include <string>
+#include<limits>
+
 using namespace std;
 
 class Route {
@@ -386,7 +388,13 @@ int main(){
        cout<<"7.Show Reports"<<endl;
        cout<<"8.EXIT"<<endl;
        cout<<"\nEnter your choice"<<endl;
-       cin>>choice;
+       if (!(cin >> choice)) {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    choice = 0;
+    cout << "Invalid input! Please enter a number.\n";
+}
 
        switch(choice){
         case 1:{
@@ -412,29 +420,59 @@ int main(){
             }
             break;
         case 3:
-         cout<<"Selected Managing drivers"<<endl;
+        {
+         cout<<"Add Schedules\n"<<endl;
+          
+            int sId, rId, seats;
+            string bus, time;
+            cout << "Enter Schedule ID: "; cin >> sId;
+            cout << "Enter Route ID: "; cin >> rId;
+            cout << "Enter Bus Number: "; cin >> bus;
+            cout << "Enter Departure Time: "; cin >> time;
+            cout << "Enter Total Seats: "; cin >> seats;
+            system.addSchedule(sId, rId, bus, time, seats);
+        }
         break;
-        case 4:
-          cout<<"Selected Managing schedule"<<endl;
+        case 4:{
+          cout<<"Show schedule\n"<<endl;
+            system.showSchedules();
+        }
         break;
-        case 5:
-           cout<<"Selected Passenger Bookinn"<<endl;
+        case 5:{
+           cout<<"Selected Passenger Booking\n"<<endl;
+            int sId;
+            string name;
+            cout << "Enter Schedule ID: "; cin >> sId;
+            cout << "Enter Passenger Name: "; cin >> name;
+            system.bookTicket(sId, name);
+        }
         break;
-        case 6:
-           cout<<"Selected cancel booking"<<endl;
-        break;
-        case 7:
+        case 6:{
+           cout<<"Selected cancel booking\n"<<endl;
+           int tId;
+            cout << "Enter Ticket ID to cancel: "; cin >> tId;
+            system.cancelTicket(tId);
+         }
+          break;
+        case 7:{
           cout<<"Show passenger Reports"<<endl;
-        break;
+          system.showPassengers();        
+        }
+          break;
 
           case 8:
-           cout<<"Exiting...."<<endl;
-        break;
-        default: 
-           cout<<"INVALID"<<endl;
+          {
+             cout<<"Exiting...."<<endl;
+            system.saveData();
+            break;
+          }
         break;
 
-       }
-   }while(choice!=8);
+        default : 
+           cout<<"INVALID"<<endl;
+        
+    }
+
+       }while(choice != 8);
     return 0;
 }
