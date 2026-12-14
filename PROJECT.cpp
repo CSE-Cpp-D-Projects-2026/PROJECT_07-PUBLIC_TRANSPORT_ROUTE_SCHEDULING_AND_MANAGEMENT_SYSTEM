@@ -781,7 +781,8 @@ class TransportSystem {
         cout << "Payment recorded. Paid: Rs. " << payments[tId] << " | Outstanding: Rs. " << fare - payments[tId] << "\n";
     }
     void showPaymentReport() const {
-        if (passengers.empty()) { cout << "No bookings available for payment report.\n";
+        if (passengers.empty()) { 
+            cout << "No bookings available for payment report.\n";
             return;
         }
         for (const Passenger &p : passengers) { double fare = getTicketFare(p.getTicketId()), paid = 0;
@@ -1437,7 +1438,7 @@ int main() {
                 case 11: {
                     system.showPassengers();
                     cout << "1. Payment report  2. Occupancy report  3. Pending trips\n";
-                    cout << "4. Trips by date  5. Vehicle use  6. Trip status  7. Overdue trips  0. Back\n";
+                    cout << "4. Trips by date   5. Vehicle use       6. Trip status   7. Overdue trips  0. Back\n";
                     int sub = readInt("Enter choice: ");
                     if (sub == 1) system.showPaymentReport();
                     else if (sub == 2) system.showOccupancyReport();
