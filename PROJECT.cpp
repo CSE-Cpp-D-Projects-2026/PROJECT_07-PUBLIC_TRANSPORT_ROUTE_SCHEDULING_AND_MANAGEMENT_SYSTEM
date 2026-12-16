@@ -1369,9 +1369,9 @@ int main() {
                 }
                 case 6: {
                     system.showSchedules();
-                    cout << "1. Add vehicle  2. Show vehicles  3. Add driver  4. Show drivers\n";
-                    cout << "5. Schedule trip  6. Show trips  7. Search vehicle  8. Update vehicle\n";
-                    cout << "9. Search driver  10. Update driver  11. Search trip  0. Back\n";
+                    cout << "1. Add vehicle    2. Show vehicles   3. Add driver      4. Show drivers\n";
+                    cout << "5. Schedule trip  6. Show trips      7. Search vehicle  8. Update vehicle\n";
+                    cout << "9. Search driver  10. Update driver  11. Search trip    0. Back\n";
                     int sub = readInt("Enter choice: ");
                     if (sub == 1) {
                         int id = readInt("Vehicle ID: ");
