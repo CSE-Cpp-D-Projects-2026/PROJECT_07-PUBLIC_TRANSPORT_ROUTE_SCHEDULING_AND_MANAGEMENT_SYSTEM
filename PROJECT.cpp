@@ -1305,14 +1305,14 @@ int main() {
 
     do {
         cout << "\n1. Add Route\n";
-        cout << "2. Show Routes / Route Stops\n";
-        cout << "3. Search Route\n";
-        cout << "4. Modify Route\n";
-        cout << "5. Add Schedule\n";
-        cout << "6. Show Schedules / Vehicles / Drivers / Trips\n";
-        cout << "7. Search Schedule\n";
-        cout << "8. Modify Schedule\n";
-        cout << "9. Passenger Booking\n";
+        cout << "2.  Show Routes / Route Stops\n";
+        cout << "3.  Search Route\n";
+        cout << "4.  Modify Route\n";
+        cout << "5.  Add Schedule\n";
+        cout << "6.  Show Schedules / Vehicles / Drivers / Trips\n";
+        cout << "7.  Search Schedule\n";
+        cout << "8.  Modify Schedule\n";
+        cout << "9.  Passenger Booking\n";
         cout << "10. Cancel Booking\n";
         cout << "11. Reports\n";
         cout << "12. Search Ticket\n";

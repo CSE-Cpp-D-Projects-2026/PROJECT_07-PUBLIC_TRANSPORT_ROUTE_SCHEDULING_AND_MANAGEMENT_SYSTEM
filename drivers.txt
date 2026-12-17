@@ -1,4 +1,4 @@
 3
-1 "Santhosh" "SK012" "Assigned" "Valid"
+1 "Santhosh" "SK012" "Available" "Valid"
 102 "Sreesanth" "SR103" "Available" "Valid"
 2 "Varun" "VRN01" "Available" "Valid"

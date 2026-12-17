@@ -1,4 +1,5 @@
-3
-12 "TN01AB1234" 60 "Assigned" "Valid"
+4
+12 "TN01AB1234" 60 "Available" "Valid"
 13 "TN01AB4321" 60 "Available" "Valid"
 10 "TN01AB5678" 50 "Available" "Valid"
+6 "TN28AB3554" 90 "Available" "Valid"
